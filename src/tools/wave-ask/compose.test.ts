@@ -62,6 +62,17 @@ test("no-dead-end: every seeded intent resolves to at least one grounded stage",
   }
 });
 
+test("voice cloning is unavailable, so no intent proposes the clone tool", () => {
+  for (const question of [...SEEDED_INTENTS, "Clone a voice", "Clone a voice and read this script"]) {
+    const proposal = compose(question);
+    assert.ok(proposal.stages.length > 0, `"${question}" produced zero stages`);
+    assert.ok(!proposal.tools.includes("wave_clone_voice"), `"${question}" proposed wave_clone_voice`);
+    assert.ok(!/clon/i.test(JSON.stringify(proposal.next)), `"${question}" suggested cloning next`);
+  }
+  // A cloning question still gets the voice answer, with the tools that work.
+  assert.deepEqual(compose("Clone a voice").tools, ["wave_generate_speech", "wave_list_voices"]);
+});
+
 test("composer-parity: every seeded intent's productIds/tools are grounded in the knowledge set", () => {
   for (const question of SEEDED_INTENTS) {
     const proposal = compose(question);
