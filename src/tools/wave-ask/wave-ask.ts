@@ -3,16 +3,14 @@
 // (src/tools/index.ts) — becoming "tool #70" in the live gateway's `/mcp`
 // listing (the design plan's numbering) is a separate deploy of the gateway
 // itself, not something this repo does. The schema/behavior follow
-// designs/front-door/AGENT-MANIFEST-PLAN-2026-09-05.md §3(c) in the
-// wave-pen-register-wt repo (that design doc is NOT part of this checkout;
+// an internal design doc (that doc is NOT part of this checkout;
 // cited for provenance only). It PROPOSES a composition of WAVE
 // products/tools/meters for a plain-language goal and NEVER executes
 // anything — it calls no other tool, fetches no network resource, and its
 // output always carries the literal `executes: false`.
 //
 // Description/field-doc prose below is adapted from the wave-writer pass at
-// wave-pen-register-wt designs/front-door/AGENT-COPY-2026-09-05/
-// wave-ask-descriptions.json (commit 509cd87, "copy(front-door): agent-facing
+// an internal wave-ask-descriptions.json (commit 509cd87, "copy(front-door): agent-facing
 // prose"), with two deliberate corrections against this repo's actual
 // implementation: (1) that file's checks are phrased against LIVE manifests
 // and a live HTTP 402 probe; this tool checks a BUNDLED, measured knowledge

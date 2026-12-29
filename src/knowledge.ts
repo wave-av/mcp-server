@@ -1,6 +1,6 @@
 // Bundled WAVE knowledge-set snapshot the `wave.ask` composer (src/tools/wave-ask/) is
-// grounded against — see knowledge/SOURCES.md (copied verbatim from
-// wave-pen-register-wt's designs/front-door/knowledge/SOURCES.md) for the live-fetch
+// grounded against — see knowledge/SOURCES.md (adapted from
+// an internal design repo) for the live-fetch
 // provenance of every file here. This module never fetches the network: the
 // composer must never name a product/tool/meter outside these three static
 // snapshots, so they are committed into the repo rather than re-fetched per call.

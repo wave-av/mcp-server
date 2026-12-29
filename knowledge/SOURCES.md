@@ -1,13 +1,12 @@
 # Front-door knowledge set — sources
 
-> **Scope note for this checkout (wave-av/mcp-server):** this file is copied verbatim from
-> `wave-pen-register-wt` `designs/front-door/knowledge/SOURCES.md` (source repo, not part of this
-> checkout) for full fetch provenance. Only THREE of the artifacts described below are actually
+> **Scope note for this checkout (wave-av/mcp-server):** this file is adapted from
+> an internal design repo (not part of this checkout) for full fetch provenance. Only THREE of the artifacts described below are actually
 > bundled here, alongside this file, under this repo's own `knowledge/`: `products.json`,
 > `skills.json`, `mcp-tools.json` (each with its `.meta.json` sidecar) — these are exactly what
 > `src/knowledge.ts` loads and `src/tools/wave-ask/compose.ts` grounds against. The other rows
 > (`openapi-paths.json`, `models.json`, `catalog-projection.json`) and the `git -C api-spec` /
-> `git -C wave-www` reproduction commands below describe the SOURCE repo's broader knowledge set
+> website repo references below describe the SOURCE repo's broader knowledge set
 > and are kept for context/provenance only — they are not files in this repo and their commands
 > cannot be re-run from here. `front-door.copy.json` and `tools/front-door-parity.mjs` (mentioned
 > below) are likewise source-repo-only artifacts, not present in this checkout.
@@ -22,10 +21,10 @@
 > own internal consistency — the three bundled `.meta.json` sidecars in this repo's `knowledge/`
 > are the current, authoritative counts; see those files' own `counts`/`fetchedAt`/`sha256`.
 
-Every file in `designs/front-door/knowledge/` is a real, fetched-or-git-shown artifact with a
+Every file in the source knowledge folder is a real, fetched-or-git-shown artifact with a
 sidecar `<name>.meta.json` (fetchedAt, url/command, sha256, counts). Nothing here is re-derived
 from memory or from the design doc's prose — the design doc (`FRONT-DOOR-SYSTEM.md`) now cites
-these files, not the other way around. Re-run any row below with its exact command to reproduce.
+these files, not the other way around. Rows that list a command can be reproduced with it from the source repo.
 
 ## Index
 
@@ -35,8 +34,8 @@ these files, not the other way around. Re-run any row below with its exact comma
 | `skills.json` | `curl https://gateway.wave.online/.well-known/wave-skills.json` | 179 (40 priced, 176 x402-shaped, 2 free, 1 metered-non-x402) | 2026-09-05T23:06:00Z | "priced" = `pricing.meter` non-null; "x402-shaped" = `pricing.model === "x402"`. Both match the doc's prior claims exactly. |
 | `mcp-tools.json` | `curl https://api.wave.online/mcp` | 69 (`toolCount` === `tools.length`) | 2026-09-05T23:06:00Z | A plain `GET` returns the full manifest (`name`, `description`, `version`, `toolCount`, `tools[]`) — no JSON-RPC `initialize`/`tools/list` body was needed, contrary to the brief's fallback assumption. |
 | `openapi-paths.json` | `git -C api-spec fetch -q origin && git -C api-spec show origin/main:openapi.yaml` | 252 path+method rows, 227 unique paths, 180 unique tag groups | 2026-09-05T23:04:00Z (git show, not HTTP) | **Measured against `origin/main`**, not the parked branch the design doc originally cited. See "REST paths: 44→227" below — this is the single biggest number change in this pass. |
-| `models.json` | See `.probed[]` in the file itself | 0 real models found | 2026-09-05T23:06:35Z | `source: "NO REAL SOURCE FOUND"`. Re-probed `api.wave.online/v1/models` (403 `ROUTE_NOT_MAPPED`), `dispatch.wave.online/v1/models` (404, marketing site not an API host), and the `wave-dispatch` repo tree on `origin/main` (a Metronome billing-meter snapshot and a local dev-assistant router — neither is a public model catalog). |
-| `catalog-projection.json` | `git -C wave-www fetch -q origin && git -C wave-www show origin/main:content/capabilities.generated.ts` | `counts.products: 53`, `counts.renderings.api: 16` | 2026-09-05T23:10:00Z | Not one of the five artifacts the brief named; added because the parity checks and this reconciliation both need a real hashed source, not prose. |
+| `models.json` | See `.probed[]` in the file itself | 0 real models found | 2026-09-05T23:06:35Z | `source: "NO REAL SOURCE FOUND"`. Re-probed `api.wave.online/v1/models` (403 `ROUTE_NOT_MAPPED`), `dispatch.wave.online/v1/models` (404, marketing site not an API host), and an internal repo tree on `origin/main` (a Metronome billing-meter snapshot and a local dev-assistant router — neither is a public model catalog). |
+| `catalog-projection.json` | `capabilities.generated.ts` from the website repo, read with `git show` on `origin/main` | `counts.products: 53`, `counts.renderings.api: 16` | 2026-09-05T23:10:00Z | Not one of the five artifacts the brief named; added because the parity checks and this reconciliation both need a real hashed source, not prose. |
 
 ## The REST-path count: 44 → 227 (and why)
 
@@ -68,7 +67,7 @@ by coincidence — they measure different things:
 
 1. **`products.json` (live manifest, `api.wave.online/.well-known/wave-products.json`): 53
    products, 9 live + 44 preview.** This is the actual live platform catalog. Ground truth.
-2. **`capabilities.generated.ts` (`wave-www`, `origin/main`) `counts.products`: 53.** This
+2. **`capabilities.generated.ts` (the website repo, `origin/main`) `counts.products`: 53.** This
    generated projection's own `products[]` array literal now holds all 53 entries — it is **not**
    stale relative to the live manifest; `manifestHash` in the file
    (`sha256:e2bdb9df87de956430b81e6d57d712236d30c71d72b594c5279e7c89ddf78045`) differs from the

@@ -88,8 +88,8 @@ Add to your `.mcp.json` (Claude Code, Cursor, Windsurf, etc.) — see the Quick 
 ## Design tools
 
 Thin wrappers over the design-to-engineer pipeline's two standalone libraries
-(`@wave-av/pen-extract`, `@wave-av/loc-study`) — stage E2 of
-`wave-pen-register`'s `designs/DESIGN-TO-ENGINEER-SYSTEM.md`. Neither library
+(`@wave-av/pen-extract`, `@wave-av/loc-study`) — one stage of
+WAVE's internal design system. Neither library
 is published to npm yet, so each tool resolves its library from a sibling
 checkout, `$HOME`-first, with an env override:
 
@@ -106,14 +106,13 @@ is rejected before anything runs.
 
 | Env var | Default | Purpose |
 | --- | --- | --- |
-| `WAVE_PEN_EXTRACT_ROOT` | `$HOME/wave-av/wave-pen-register-wt/packages/pen-extract` | Root of the `@wave-av/pen-extract` checkout |
+| `WAVE_PEN_EXTRACT_ROOT` | `packages/pen-extract` in a sibling design checkout (path in `src/tools/design-lib.ts`) | Root of the `@wave-av/pen-extract` checkout |
 | `WAVE_LOC_STUDY_ROOT` | `$HOME/wave-av/wave-design-study-wt/tools/loc-study` | Root of the `@wave-av/loc-study` checkout |
 
 ## Available tools — Compose (front door composer)
 
 `wave_compose` is the agent rendering of the WAVE conversational front door
-composer (`designs/front-door/PR4-BRIEF.md` in `wave-pen-register-wt`): given
-a goal in plain language, it **proposes** a composition of WAVE
+composer: given a goal in plain language, it **proposes** a composition of WAVE
 products/tools/meters — it never executes anything itself.
 
 | Tool | Description |
