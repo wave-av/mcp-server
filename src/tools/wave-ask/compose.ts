@@ -1,6 +1,6 @@
 // The deterministic composer behind the `wave.ask` MCP tool.
 //
-// Per designs/front-door/FRONT-DOOR-SYSTEM.md §3 ("The composition planner: a
+// Per the internal design doc §3 ("The composition planner: a
 // deterministic function, not a model decision") and §3b(e) ("the composer
 // proposes, never executes... tool-less proposer"): `compose()` is a pure
 // function over a fixed table of goal signatures, each of which is verified
@@ -73,7 +73,7 @@ const GOAL_SIGNATURES: readonly GoalSignature[] = [
   {
     id: "captions",
     triggers: ["caption"],
-    // Matches designs/front-door/front-door.copy.json `flows.captions.products`
+    // Matches the internal front-door.copy.json `flows.captions.products`
     // (cited verbatim in src/tools/wave-ask/wave-ask.test.ts).
     productIds: ["realtime", "transcribe", "captions"],
     tools: ["perception_subscribe", "wave_create_caption_job", "wave_list_captions", "wave_download_captions"],
@@ -89,7 +89,7 @@ const GOAL_SIGNATURES: readonly GoalSignature[] = [
   {
     id: "clips",
     triggers: ["clip", "highlight"],
-    // Matches designs/front-door/front-door.copy.json `flows.clips.products`
+    // Matches the internal front-door.copy.json `flows.clips.products`
     // (cited verbatim in src/tools/wave-ask/wave-ask.test.ts).
     productIds: ["sentiment", "search", "clips"],
     tools: ["wave_detect_clips", "wave_create_clip", "wave_list_clips"],
@@ -105,7 +105,7 @@ const GOAL_SIGNATURES: readonly GoalSignature[] = [
   {
     id: "podcast",
     triggers: ["podcast", "dub ", "rss feed"],
-    // Matches designs/front-door/front-door.copy.json `flows.dub.products`
+    // Matches the internal front-door.copy.json `flows.dub.products`
     // (cited verbatim in src/tools/wave-ask/wave-ask.test.ts) — the copy pack's
     // "dub a podcast into Spanish" chip and "turn a recording into a podcast"
     // resolve to the same transcribe -> voice -> podcast pipeline.

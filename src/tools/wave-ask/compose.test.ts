@@ -10,7 +10,7 @@ import { MCP_TOOL_NAMES, PRODUCT_IDS } from "../../knowledge.js";
 // the internal front-door.copy.json `flows`
 // object, per the build brief: "the tool's productIds[] for the three
 // canonical intents ... must equal the ids in
-// designs/front-door/front-door.copy.json flows". Source read 2026-09-05:
+// front-door.copy.json flows". Source read 2026-09-05:
 //   flows.captions.products = ["realtime", "transcribe", "captions"]
 //   flows.clips.products    = ["sentiment", "search", "clips"]
 //   flows.dub.products      = ["transcribe", "voice", "podcast"]
@@ -29,8 +29,8 @@ for (const [question, expected] of Object.entries(CANONICAL_INTENT_PRODUCT_IDS))
 }
 
 // ---------------------------------------------------------------------------
-// Plan's worked examples / seeded eval intents (designs/front-door/
-// FRONT-DOOR-SYSTEM.md §3, first 15) — spot-checked for non-dead-end and
+// Plan's worked examples / seeded eval intents (internal design doc
+// §3, first 15) — spot-checked for non-dead-end and
 // tool grounding, not full 1:1 fixture equality (the design doc explicitly
 // leaves 16-50 OWED and the composer here is a simplified rule table over
 // the same real product/tool names).

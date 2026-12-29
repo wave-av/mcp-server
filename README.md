@@ -112,8 +112,7 @@ is rejected before anything runs.
 ## Available tools — Compose (front door composer)
 
 `wave_compose` is the agent rendering of the WAVE conversational front door
-composer: given
-a goal in plain language, it **proposes** a composition of WAVE
+composer: given a goal in plain language, it **proposes** a composition of WAVE
 products/tools/meters — it never executes anything itself.
 
 | Tool | Description |
