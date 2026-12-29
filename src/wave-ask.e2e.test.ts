@@ -4,7 +4,7 @@
 // network), lists tools, asserts wave.ask is present with the schema from the
 // plan, calls it for all three canonical intents plus a grounding-abuse
 // probe, and validates every response against a zod mirror of the output
-// contract (designs/front-door/AGENT-MANIFEST-PLAN-2026-09-05.md §3(c),
+// contract (internal design doc §3(c),
 // adapted per the build brief's productIds/tools/meters/priceRows/executes/
 // next shape).
 import { test } from "node:test";
