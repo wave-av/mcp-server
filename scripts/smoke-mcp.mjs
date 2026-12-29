@@ -253,7 +253,7 @@ try {
     await wrap("wave_create_clip", "POST /v1/clips", { source: NIL_UUID, in: "0s", duration: "1s" });
     await wrap("wave_start_captions", "POST /v1/live/pipeline", {
       audio_base64: SILENT_WAV_B64,
-      llm_model: "llama-3.1-8b-instant",
+      llm_model: "openai/gpt-oss-20b",
     });
 
     console.log("");
