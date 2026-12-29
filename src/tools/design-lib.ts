@@ -4,7 +4,7 @@
 // design.ts to keep both files under the repo's file-size gate.
 //
 // Neither `@wave-av/pen-extract` nor `@wave-av/loc-study` is published to
-// npm (see designs/DESIGN-TO-ENGINEER-SYSTEM.md stage E2 in wave-pen-register).
+// npm.
 // Both are resolved from disk, $HOME-first per the cross-repo path law: an
 // env override (WAVE_PEN_EXTRACT_ROOT / WAVE_LOC_STUDY_ROOT) wins, else
 // `$HOME/wave-av/<repo>/<path>` — never a relative `../../` off this
@@ -31,7 +31,7 @@ function resolveLibraryRoot(envVar: string, relPath: string, label: string): str
   return root;
 }
 
-/** Root of `@wave-av/pen-extract` (packages/pen-extract inside wave-pen-register-wt). */
+/** Root of `@wave-av/pen-extract` (packages/pen-extract inside the sibling design checkout). */
 export function penExtractRoot(): string {
   return resolveLibraryRoot(
     "WAVE_PEN_EXTRACT_ROOT",

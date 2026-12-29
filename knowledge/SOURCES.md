@@ -1,7 +1,7 @@
 # Front-door knowledge set — sources
 
 > **Scope note for this checkout (wave-av/mcp-server):** this file is copied verbatim from
-> `wave-pen-register-wt` `designs/front-door/knowledge/SOURCES.md` (source repo, not part of this
+> an internal design repo (not part of this
 > checkout) for full fetch provenance. Only THREE of the artifacts described below are actually
 > bundled here, alongside this file, under this repo's own `knowledge/`: `products.json`,
 > `skills.json`, `mcp-tools.json` (each with its `.meta.json` sidecar) — these are exactly what

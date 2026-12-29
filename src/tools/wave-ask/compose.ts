@@ -25,8 +25,8 @@ export interface PriceRow {
   readonly priceShape: string;
   /**
    * Always the literal "quote at call time" here — this tool never fetches a live 402 quote, so
-   * no specific amount is ever a stored or model-authored number (adapted from wave-pen-register-wt
-   * designs/front-door/AGENT-COPY-2026-09-05/wave-ask-descriptions.json's `priceShape` field doc).
+   * no specific amount is ever a stored or model-authored number (adapted from the
+   * internal design copy's `priceShape` field doc).
    */
   readonly quote: string;
 }

@@ -7,7 +7,7 @@ import { MCP_TOOL_NAMES, PRODUCT_IDS } from "../../knowledge.js";
 
 // ---------------------------------------------------------------------------
 // Snapshot-parity fixture — copied verbatim from
-// designs/front-door/front-door.copy.json (wave-pen-register-wt) `flows`
+// the internal front-door.copy.json `flows`
 // object, per the build brief: "the tool's productIds[] for the three
 // canonical intents ... must equal the ids in
 // designs/front-door/front-door.copy.json flows". Source read 2026-09-05:

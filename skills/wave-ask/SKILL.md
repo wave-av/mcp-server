@@ -75,8 +75,7 @@ when a `WAVE_API_KEY` is configured and that call succeeds within 3 seconds.)
 - `productIds` ⊆ `knowledge/products.json` `products[].id` (59 measured products).
 - `tools` ⊆ the live `/mcp` tool listing bundled at `knowledge/mcp-tools.json` (93 measured tools).
 - `meters` ⊆ non-null `pricing.meter` values in `knowledge/skills.json` (179 measured skills).
-- There is **no `model` field** — no sourced Dispatch model catalog exists yet (see
-  `designs/front-door/FRONT-DOOR-SYSTEM.md` §3b knowledge-set table in `wave-pen-register-wt`).
+- There is **no `model` field** — no sourced Dispatch model catalog exists yet.
 - `priceRows[].quote` is always `"quote at call time"` in the snapshot path — this path never
   fetches the gateway's live 402 endpoint, so it never guesses a number.
 

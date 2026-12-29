@@ -13,7 +13,7 @@ import { extractImpl, contractImpl, contractCheckImpl, measureImpl } from "./des
 // extractImpl/contractImpl/contractCheckImpl/measureImpl all resolve
 // penExtractRoot()/locStudyRoot()/penRegisterRepoRoot() from disk before ever
 // touching the (mocked) Runner. Those roots only exist on a machine with the
-// sibling wave-pen-register-wt/wave-design-study-wt checkouts (a dev box) —
+// sibling design checkouts (a dev box) —
 // CI has neither. Point the env overrides at throwaway temp dirs that always
 // exist so root resolution never depends on the environment; nothing in
 // these tests reads real files under those roots, only the mocked runner's
