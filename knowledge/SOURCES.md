@@ -24,7 +24,7 @@
 Every file in the source knowledge folder is a real, fetched-or-git-shown artifact with a
 sidecar `<name>.meta.json` (fetchedAt, url/command, sha256, counts). Nothing here is re-derived
 from memory or from the design doc's prose — the design doc (`FRONT-DOOR-SYSTEM.md`) now cites
-these files, not the other way around. Re-run any row below with its exact command to reproduce.
+these files, not the other way around. Rows that list a command can be reproduced with it from the source repo.
 
 ## Index
 
