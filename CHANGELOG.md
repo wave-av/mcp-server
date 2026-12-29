@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+
+- `wave.ask` and the offline `wave_compose` answer no longer propose `wave_clone_voice`. Voice cloning is
+  currently unavailable: the API refuses it with 403 `VOICE_CLONE_CONSENT_REQUIRED`.
+
 ### Added
 
 - `wave_compose` (25th tool): the registered successor to `wave.ask`. When `WAVE_API_KEY` is

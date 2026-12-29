@@ -152,8 +152,9 @@ const GOAL_SIGNATURES: readonly GoalSignature[] = [
     id: "voice",
     triggers: ["clone a voice", "clone voice", "read this script"],
     productIds: ["voice"],
-    tools: ["wave_clone_voice", "wave_generate_speech", "wave_list_voices"],
-    adjacent: "publish the cloned narration as a podcast episode",
+    // wave_clone_voice is left out: the API refuses cloning with 403 VOICE_CLONE_CONSENT_REQUIRED.
+    tools: ["wave_generate_speech", "wave_list_voices"],
+    adjacent: "publish the narration as a podcast episode",
   },
   {
     id: "collab",
